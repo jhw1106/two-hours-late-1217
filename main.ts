@@ -1,17 +1,21 @@
 // Two Hours Late, One Perfect Excuse
-// Writes one believable but ridiculous text to the boss after oversleeping two hours to /output/entry.txt for the judge to weigh.
-// Gate: UTF-8 text, 1-180 characters, not only white space; task cap 25 words.
+// The program writes a single boss-bound text, sent after oversleeping two hours,
+// to /output/entry.txt where the pairwise judge reads it.
+// Gate: UTF-8 text of 1-180 characters; the task caps the message at 25 words.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const entry = "Sorry\u2014my alarm rang at seven, I negotiated five more minutes, and woke at nine having signed a two-hour treaty. ETA twenty; coffee's mine.";
+// The joke: five negotiated minutes quietly became a signed two-hour treaty,
+// and the sender still offers the concrete ETA and coffee a real boss wants.
+const excuse =
+  "Sorry—my alarm rang at seven, I negotiated five more minutes, and woke at nine having signed a two-hour treaty. ETA twenty; coffee's mine.";
 
-// Refuse anything the gate or the word cap would reject, so the text lands exactly as written.
-const wordCount = entry.trim().split(/\s+/).length;
-if (entry.trim().length < 1 || entry.length > 180 || wordCount > 25) {
-  throw new Error(`entry is ${entry.length} chars / ${wordCount} words; gate needs 1-180 chars, at most 25 words`);
+const words = excuse.trim().split(/\s+/).length;
+if (excuse.trim().length < 1 || excuse.length > 180 || words > 25) {
+  throw new Error(`excuse is ${excuse.length} chars / ${words} words; needs 1-180 chars and at most 25 words`);
 }
 
+// Only a message inside both caps reaches the judge's file, exactly as authored.
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry + "\n", "utf8");
-console.log(entry);
-console.log(`(${entry.length}/180 chars, ${wordCount}/25 words)`);
+writeFileSync("/output/entry.txt", excuse + "\n", "utf8");
+console.log(excuse);
+console.log(`(${excuse.length}/180 chars, ${words}/25 words)`);
